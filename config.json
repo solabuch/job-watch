@@ -1,0 +1,87 @@
+{
+  "first_run_hours": 24,
+  "quiet_hours": [
+    23,
+    8
+  ],
+  "telegram": [
+    {
+      "chat": "robota_Frilans"
+    },
+    {
+      "chat": -1002368327725,
+      "name": "Робота на Дивані"
+    },
+    {
+      "chat": -1001234832189,
+      "name": "Віддалена робота"
+    },
+    {
+      "chat": "svizhi_vakansii"
+    },
+    {
+      "chat": "junior_v_it"
+    },
+    {
+      "chat": "remote_python_jobs"
+    },
+    {
+      "chat": "itrecruitUA"
+    },
+    {
+      "chat": "freelance_vacancies_jobs"
+    },
+    {
+      "chat": "python_jobs",
+      "noisy": true
+    }
+  ],
+  "rss": [
+    {
+      "name": "DOU",
+      "cat": "python",
+      "url": "https://jobs.dou.ua/vacancies/feeds/?category=Python&exp=0-1"
+    },
+    {
+      "name": "DOU",
+      "cat": "python",
+      "url": "https://jobs.dou.ua/vacancies/feeds/?category=Python&exp=1-3"
+    },
+    {
+      "name": "Djinni",
+      "cat": "python",
+      "url": "https://djinni.co/jobs/rss/?primary_keyword=Python&exp_level=no_exp&exp_level=1y&exp_level=2y&exp_level=3y"
+    },
+    {
+      "name": "DOU",
+      "cat": "light",
+      "url": "https://jobs.dou.ua/vacancies/feeds/?category=Support&exp=0-1"
+    },
+    {
+      "name": "DOU",
+      "cat": "light",
+      "url": "https://jobs.dou.ua/vacancies/feeds/?category=QA&exp=0-1"
+    },
+    {
+      "name": "Djinni",
+      "cat": "light",
+      "url": "https://djinni.co/jobs/rss/?primary_keyword=Support&exp_level=no_exp&exp_level=1y"
+    },
+    {
+      "name": "Djinni",
+      "cat": "light",
+      "url": "https://djinni.co/jobs/rss/?primary_keyword=QA&exp_level=no_exp&exp_level=1y"
+    }
+  ],
+  "patterns": {
+    "python": "python|пайтон|питон|django|fastapi|flask|aiogram|telethon|pyrogram|\\bbackend|back-end|бекенд|бэкенд|\\bn8n\\b|make\\.com|zapier|\\bllm|\\bgpt|openai|chatgpt|ai[- ]?agent|ai-агент|ші-агент|ии-агент|ai automation|automation engineer|integration engineer|\\bбот|\\bbot\\b|чат-бот|chatbot|парс|scrap|скрейп|\\bapi\\b|webhook|вебхук",
+    "light": "support|підтримк|поддержк|\\bqa\\b|тестувальник|тестировщик|manual test|annotat|розмітк|разметк|ai[- ]?trainer|ai-тренер|\\bprompt|промпт|модератор|moderat|контент-менеджер|content manager|no-code|нокод|technical writer|техпис",
+    "order": "заказ|замовлен|\\bтз\\b|техзавдан|техзадан|бюджет|разов|под ключ|під ключ|нужно сделать|нужно написать|потрібно зробити|потрібно написати|нужен бот|потрібен бот|нужен разработчик|потрібен розробник|ищу (разработчик|программист|исполнител|кодер|фрилансер)|шукаю (розробник|програміст|виконавц|фрілансер)|fixed.price|upwork|per hour|/hour|за проект|за проєкт",
+    "self_promo": "открыт[а-я]* (к|для) (заказ|сотруднич|предлож|новым)|відкрит[а-я]* (до|для) (замовлен|співпрац|пропозиц|нових)|беру заказ|беру замовлен|готов[а-я]* взят|предлагаю (свои )?услуг|пропоную (свої )?послуг|мо[её] портфол|ищу (заказ|работу|проект)|шукаю (замовлен|роботу|проєкт)|i provide|my services|available for (hire|work)|#резюме|#ищуработу|#шукаюроботу|послуги програміста|услуги программиста",
+    "vacancy": "ваканс|ищем|шукаємо|hiring|looking for|заказ|замовлен|\\bтз\\b|бюджет|оплата|зарплат|з/п|\\$\\s?\\d|\\d\\s?\\$|₴|грн|usd|руб|\\brate\\b",
+    "level_stop": "senior|\\blead\\b|team ?lead|тимлид|тімлід|head of|\\bhead\\b|architect|архітект|архитект|principal|staff engineer|\\bcto\\b|director|директор",
+    "lang_stop": "spanish|german|polish|french|italian|turkish|portuguese|dutch|czech|hungarian|romanian|greek|swedish|norwegian|danish|finnish|japanese|korean|arabic|hebrew|іспанськ|німецьк|польськ|французьк|італійськ|турецьк|португальськ",
+    "scam": "мільярдер|миллиардер|сортуван|сортиров|олівц|карандаш|пакуванн|упаковк|заповненн\\w* таблиц|заполнени\\w* таблиц|переносить данные|переносити дані|менеджер чат|оператор чат|чат-менеджер|спілкування в чатах|общени\\w* в чат|стрімінг|стриминг|webcam|вебкам|onlyfans|дівчин|девушк|для жінок|для женщин|оцінювач reels|гортати tiktok|грн ?/ ?день|грн в день|грн на день|пасивн\\w* дох|арбітраж\\w* крипт|арбитраж\\w* крипт|без вложений|без вкладень|ya\\.cc|erid=|18\\+|скаут|скантер|для блог|вебкам-модел|ставки на спорт",
+    "offtopic": "продаж|sales|продавц|холодн|дзвінк|звонк|колл-центр|кол-центр|call.?cent|лідоген|лидоген|рекрут|recruit|\\bhr\\b|дизайнер|designer|иллюстратор|ілюстратор|\\bsmm|маркетолог|marketing|маркетинг|продюсер|копирайтер|копірайтер|таргет|монтаж|вчитель|учитель|репетитор|teacher|tutor|бухгалтер|юрист|mechanical|embedded|hardware|rf test|forex|форекс|трейдинг|trading|арбітраж|арбитраж|медіабаєр|медиабайер|ppc|google ads"
+  }
+}

@@ -1,0 +1,7 @@
+# allowlist: лише код, конфіг і документація; .env, стан, лог і сесії – ніколи
+*
+!/.gitignore
+!/README.md
+!/watch.py
+!/config.json
+!/.env.example
