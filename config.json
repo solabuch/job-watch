@@ -4,6 +4,10 @@
     23,
     8
   ],
+  "office": {
+    "drop": true,
+    "keep": "Черкас"
+  },
   "telegram": [
     {
       "chat": "robota_Frilans"

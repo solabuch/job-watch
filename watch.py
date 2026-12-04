@@ -249,23 +249,45 @@ def link_key(link: str) -> str:
     return "rss:" + link.split("?", 1)[0].rstrip("/")
 
 
+DJINNI_FORMATS = ("remote", "partly_remote", "office")
+
+
+def work_format(source: str, key: str, title: str, fmt: dict[str, set[str]] | None) -> str:
+    """Формат роботи: «віддалено» / «гібрид» / «офіс»; "" – невідомо або вже видно із заголовка."""
+    if fmt is not None:  # Djinni: формат – з окремих стрічок employment=...
+        if key in fmt["remote"]:
+            return "віддалено"
+        if key in fmt["partly_remote"]:
+            return "гібрид"
+        return "офіс" if key in fmt["office"] else "офіс/гібрид"
+    if source == "DOU":  # у DOU формат у заголовку: «…, Київ, віддалено»
+        return "" if "віддалено" in title.lower() else "офіс"
+    return ""
+
+
 def fetch_rss(
     cfg: dict[str, Any], state: dict[str, Any], p: dict[str, re.Pattern[str]], cutoff: datetime
 ) -> list[Item]:
     items: list[Item] = []
-    remote_cache: dict[str, set[str]] = {}
+    fmt_cache: dict[str, set[str]] = {}
+    office = cfg.get("office", {})
+    drop_office = bool(office.get("drop"))
+    # місто, де офіс підходить (шукається в заголовку – у DOU там локація)
+    keep_office = re.compile(office["keep"], re.I) if office.get("keep") else None
     for feed in cfg["rss"]:
         url: str = feed["url"]
         fresh_feed = url not in state["feeds"]
         try:
             rows = rss_items(url)
-            remote: set[str] | None = None
+            fmt: dict[str, set[str]] | None = None
             if feed["name"] == "Djinni":
-                # у RSS Djinni немає формату роботи – беремо ту саму стрічку з employment=remote
-                ru = url + "&employment=remote"
-                if ru not in remote_cache:
-                    remote_cache[ru] = {link_key(r["link"]) for r in rss_items(ru)}
-                remote = remote_cache[ru]
+                # у RSS Djinni немає формату роботи – беремо ту саму стрічку з employment=...
+                fmt = {}
+                for emp in DJINNI_FORMATS:
+                    u = f"{url}&employment={emp}"
+                    if u not in fmt_cache:
+                        fmt_cache[u] = {link_key(r["link"]) for r in rss_items(u)}
+                    fmt[emp] = fmt_cache[u]
         except (urllib.error.URLError, TimeoutError) as e:  # 502 і т.п. – добере наступний прохід
             log.warning("RSS %s: %s", url, e)
             continue
@@ -274,7 +296,7 @@ def fetch_rss(
             continue
         if fresh_feed:
             state["feeds"].append(url)
-        n = 0
+        n = n_office = 0
         for r in rows:
             key = link_key(r["link"])
             if key in state["seen"]:
@@ -287,12 +309,14 @@ def fetch_rss(
             if off or p["level_stop"].search(title) or p["lang_stop"].search(title):
                 state["seen"][key] = datetime.now(timezone.utc).timestamp()
                 continue
-            note = ""
-            if remote is not None:
-                note = "віддалено" if key in remote else "офіс/гібрид"
+            note = work_format(feed["name"], key, title, fmt)
+            if drop_office and note == "офіс" and not (keep_office and keep_office.search(title)):
+                state["seen"][key] = datetime.now(timezone.utc).timestamp()
+                n_office += 1
+                continue
             items.append(Item(key, feed["cat"], clip(title, 140), r["link"], feed["name"], note, r["date"]))
             n += 1
-        log.info("RSS %s: нових %d", url.split("?", 1)[1][:60], n)
+        log.info("RSS %s: нових %d, суто офіс відкинуто %d", url.split("?", 1)[1][:60], n, n_office)
     return items
 
 
