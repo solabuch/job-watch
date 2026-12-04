@@ -271,7 +271,10 @@ def fetch_rss(
     items: list[Item] = []
     fmt_cache: dict[str, set[str]] = {}
     office = cfg.get("office", {})
-    drop_office = bool(office.get("drop"))
+    # які позначки формату відкидати: суто офіс, за бажанням – і гібрид
+    drop_notes = {"офіс"} if office.get("drop") else set()
+    if office.get("drop_hybrid"):
+        drop_notes.add("гібрид")
     # місто, де офіс підходить (шукається в заголовку – у DOU там локація)
     keep_office = re.compile(office["keep"], re.I) if office.get("keep") else None
     for feed in cfg["rss"]:
@@ -310,13 +313,13 @@ def fetch_rss(
                 state["seen"][key] = datetime.now(timezone.utc).timestamp()
                 continue
             note = work_format(feed["name"], key, title, fmt)
-            if drop_office and note == "офіс" and not (keep_office and keep_office.search(title)):
+            if note in drop_notes and not (keep_office and keep_office.search(title)):
                 state["seen"][key] = datetime.now(timezone.utc).timestamp()
                 n_office += 1
                 continue
             items.append(Item(key, feed["cat"], clip(title, 140), r["link"], feed["name"], note, r["date"]))
             n += 1
-        log.info("RSS %s: нових %d, суто офіс відкинуто %d", url.split("?", 1)[1][:60], n, n_office)
+        log.info("RSS %s: нових %d, офіс/гібрид відкинуто %d", url.split("?", 1)[1][:60], n, n_office)
     return items
 
 

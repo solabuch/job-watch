@@ -8,7 +8,7 @@ Messages and UI strings are in Ukrainian – the sources are Ukrainian job board
 
 - **Telegram channels** – read through a user account with Telethon, without joining them. The last seen message id is stored per channel; a newly added channel is read only for the last `first_run_hours`. Chats marked `noisy: true` pass only posts that look like a vacancy or an order.
 - **RSS** – the official DOU and Djinni feeds (no page scraping). Djinni's feed has no work-format field, so the same feed is also fetched with `&employment=remote`, `partly_remote` and `office`, and every vacancy is labelled "remote", "hybrid" or "office". DOU puts the format in the title ("…, Kyiv, remote").
-- **Office-only vacancies** are dropped when `office.drop` is on, except titles matching `office.keep` (a city where an office job is fine).
+- **Office-only vacancies** are dropped when `office.drop` is on, hybrid ones too with `office.drop_hybrid`, except titles matching `office.keep` (a city where an office job is fine).
 
 ## Filtering
 

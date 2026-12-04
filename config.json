@@ -6,6 +6,7 @@
   ],
   "office": {
     "drop": true,
+    "drop_hybrid": true,
     "keep": "Черкас"
   },
   "telegram": [
